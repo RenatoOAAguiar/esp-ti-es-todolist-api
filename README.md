@@ -43,6 +43,13 @@ uv sync --extra dev
 uv run uvicorn app.main:app --reload
 ```
 
+Opcionalmente, use automação com `Makefile`:
+
+```bash
+make install-dev
+make run
+```
+
 3. Acessar documentação interativa:
 
 - Swagger UI: `http://127.0.0.1:8000/api/docs`
@@ -120,6 +127,23 @@ A suíte cobre:
 
 - Camada de serviço (`tests/test_task_service.py`)
 - Camada de controladores (`tests/test_tasks_api.py`)
+
+## Automação com Makefile
+
+Targets disponíveis:
+
+- `make help`: lista todos os comandos
+- `make install`: instala dependências de runtime
+- `make install-dev`: instala dependências de desenvolvimento
+- `make run`: inicia API com reload
+- `make run-prod`: inicia API sem reload
+- `make lint`: executa validações com ruff
+- `make format`: aplica correções automáticas de lint
+- `make test`: executa testes rápidos
+- `make test-cov`: executa testes com cobertura
+- `make seed`: executa seed de dados
+- `make check`: executa `lint` + `test`
+- `make clean`: remove caches e arquivos locais (`todo.db`, `.coverage`)
 
 ## Qualidade e robustez adotadas
 
